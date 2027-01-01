@@ -155,6 +155,7 @@
     function setConnectingUi(active) {
       const overlay = document.getElementById("webrtc-connecting-overlay");
       if (overlay) overlay.style.display = active ? "" : "none";
+      streamSelect.disabled = active;
       if (active) {
         connectButton.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Connecting…';
         connectButton.disabled = true;
@@ -169,7 +170,6 @@
         : '<i class="bi bi-play-circle"></i> Connect';
       muteButton.style.display = connected ? "" : "none";
       talkButton.style.display = connected ? "" : "none";
-      streamSelect.disabled = connected;
       if (connected) setConnectingUi(false);
     }
 
@@ -479,6 +479,7 @@
     streamSelect.addEventListener("change", () => {
       sessionStorage.setItem("raptor.webrtc_stream", streamSelect.value || "0");
       if (pc) {
+        streamSelect.disabled = true;
         stopWebrtc("Switching stream...").then(startWebrtc);
       }
     });

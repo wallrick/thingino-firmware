@@ -45,7 +45,9 @@ flash. Upstream images lack the vendor modules required by this board.
 - Stock boot detects SC231HAI, uses shvflip=1 and a 220 MHz ISP clock.
 - Raptor needs the sensor name and I2C address explicitly because this stock
   sensor module does not expose the expected `/proc/jz/sensor/sensor0` fields.
-  The profile sets SC231HAI at I2C address 0x30 on adapter 0.
+  The profile sets SC231HAI at I2C address 0x30 on adapter 0 and specifies
+  1920x1080 for stream0. Raptor uses that size to enable the 640x360 scaler
+  for stream1. Without it, both the H.264 substream and JPEG preview are green.
 - PA6 (GPIO 6) powers Wi-Fi when high. On the diagnostic build this produced
   USB 007a:6055, a successful scan and a working setup portal after reboot.
 - PA9 (GPIO 9) drives the blue status LED low to turn it on. It defaults
@@ -54,7 +56,16 @@ flash. Upstream images lack the vendor modules required by this board.
 - The reset button is GPIO 14. Thingino configures it active-low for the
   bootloader reset and Linux button handler. In Linux, a 5-second hold
   resets Wi-Fi settings and reboots; a 20-second hold wipes settings.
-- The image sensor, video stream and audio still need a test on this build.
+- The profile enables the T31L MMC0 PB 4-bit configuration used by related
+  T31L camera profiles and automounts detected partitions under `/mnt`. Verify
+  the slot pin routing on this board revision if a rebuilt image still sees no
+  card.
+- The image sensor and video stream have been tested. Mic and speaker operation
+  were confirmed during device checks; speaker amplifier enable is GPIO 7 active
+  low, but its persistence in the camera profile still needs verification.
+
+For the remote Docker build workflow and accumulated board notes, see
+[`docs/dev/symynelec-window2k-notes.md`](../../../docs/dev/symynelec-window2k-notes.md).
 
 ## Contributing
 

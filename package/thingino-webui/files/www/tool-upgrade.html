@@ -73,16 +73,24 @@
 <!-- end online tools -->
             <div class="col-12 col-md">
               <h4>Manual firmware upgrade</h4>
-              <small>Upload a full .bin image for this camera, then confirm to flash.</small>
+              <small>Update in three stages: upload the image, verify its size, format, and SHA-256, then apply it. Each stage unlocks only after the previous stage succeeds. Keep the SD card inserted through reboot if used. RAM staging may require pausing video. Keep the camera powered during flashing.</small>
               <p>
                 <label for="firmwareInput">Firmware image</label>
                 <input type="file" class="form-control" id="firmwareInput" accept=".bin,.img">
               </p>
               <p class="alert alert-danger small">Choose firmware for this exact camera. Keep the camera powered during flashing.</p>
               <div id="statusMessage" class="mb-2" role="status" aria-live="polite"></div>
-              <button type="button" class="btn btn-danger mb-1" id="uploadButton" disabled>
-                <i class="bi bi-upload me-1"></i>Upload and Review
-              </button>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-primary" id="uploadButton" disabled>
+                  <i class="bi bi-upload me-1"></i>1. Upload firmware
+                </button>
+                <button type="button" class="btn btn-warning" id="verifyButton" disabled>
+                  <i class="bi bi-shield-check me-1"></i>2. Verify firmware
+                </button>
+                <button type="button" class="btn btn-danger" id="applyButton" disabled>
+                  <i class="bi bi-lightning-charge me-1"></i>3. Apply firmware
+                </button>
+              </div>
             </div>
 
 <!-- begin online tools -->
@@ -146,6 +154,6 @@
 <script src="/a/runtime-config.js"></script>
 <script src="/a/navigation.js"></script>
 <script src="/a/footer.js"></script>
-<script src="/a/tool-upgrade.js"></script>
+<script src="/a/tool-upgrade.js?v=checked-chunks-20270101"></script>
 </body>
 </html>
